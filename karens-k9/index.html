@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Booking concept for Karen's K9 Care</title>
+<style>
+:root{color-scheme:light;--ink:#16302c;--mute:#566b66;--line:#cfdad6;--bg:#eef3f1;--card:#fff;--go:#0d6b57;--go2:#e1f1ec;--warm:#b5441a;--warm2:#fdeee6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.note{background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;text-align:center}
+header,main,footer{max-width:640px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;padding-bottom:12px}
+.brand{font-weight:750;font-size:20px;line-height:1.2}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:22px;line-height:1.25;margin:0 0 4px}
+p{margin:0 0 12px}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:16px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;min-height:48px;padding:10px 18px;border:1px solid var(--line);background:#fff;font-weight:600}
+button.go{background:var(--go);border-color:var(--go);color:#fff}
+.call{color:var(--go);font-weight:650;text-decoration:none;padding:10px 0;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7cc3b1;outline-offset:2px}
+.svc{display:grid;gap:10px;margin-top:14px}
+.svc button{text-align:left;display:block;width:100%;padding:14px 16px}
+.svc small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.svc button[aria-pressed=true]{border-color:var(--go);background:var(--go2);box-shadow:inset 0 0 0 1px var(--go)}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #9fb2ac;border-radius:10px;background:#fff}
+textarea{min-height:84px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:430px){.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px;margin:10px 0}
+.chk input{width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--go)}
+.err{color:#9b1c1c;font-weight:600;margin:12px 0 0;min-height:0}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.row .go{flex:1}
+.bar{height:6px;background:#d8e2de;border-radius:9px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--go);transition:width .2s}
+dl{margin:10px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:14px;font-weight:650;padding:3px 10px;border-radius:99px;background:var(--warm2);color:var(--warm)}
+.tag.ok{background:var(--go2);color:var(--go)}
+footer{padding-top:8px;padding-bottom:40px;font-size:15px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Concept demo by Jai Sampathkumar. Not the official Karen's K9 Care website. Nothing you enter is sent or saved.</div>
+<header><div class="brand">Karen's K9 Care</div><a class="call" href="tel:+16107258973">(610) 725-8973</a></header>
+<main id="app"></main>
+<footer>459 Lancaster Avenue, Frazer, PA 19355<br>Mon to Fri 6:15am to 7pm, Sat 8am to 5pm. Sunday is boarding pick-up and drop-off only.</footer>
+<script>
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SVC={Daycare:'A day of play. First day free for new customers',Boarding:'Overnight stays, with Sunday pick-up and drop-off',Grooming:'Bath, brush and trim','Tour':'Come see the place first'};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const nice=s=>parse(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const clock=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+pad(m%60)+(h<12?'am':'pm')};
+function times(date,svc){
+  if(!date)return[];const w=parse(date).getDay();
+  const r=w===0?(svc==='Boarding'?[[480,720],[960,1080]]:[]):w===6?[[480,1020]]:[[375,1140]];
+  const out=[];r.forEach(([a,b])=>{if(a%30){out.push(a);a+=30-a%30}for(let m=a;m<=b;m+=30)out.push(m)});return out.map(clock);
+}
+let step=0,f={};
+const val=k=>esc(f[k]||'');
+const field=(k,l,type='text',extra='')=>`<div><label for="${k}">${l}</label><input id="${k}" name="${k}" type="${type}" value="${val(k)}" ${extra}></div>`;
+const sel=(k,l,opts)=>`<div><label for="${k}">${l}</label><select id="${k}" name="${k}"><option value="">Choose</option>${opts.map(o=>`<option ${f[k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;
+const bar=()=>`<div class="bar"><i style="width:${step*25}%"></i></div><p class="mute">Step ${step} of 4</p>`;
+const nav=t=>`<p class="err" id="err" role="alert"></p><div class="row"><button id="back">Back</button><button class="go" id="next">${t}</button></div>`;
+function save(){app.querySelectorAll('[name]').forEach(e=>f[e.name]=e.type==='checkbox'?e.checked:e.value.trim())}
+function when(r){return r.svc==='Boarding'?`${nice(r.date)} ${r.time} to ${nice(r.end)} ${r.endTime}`:`${nice(r.date)} at ${r.time}`}
+function draw(focus){
+  if(step===0)app.innerHTML=`<h1>Book your dog's stay from your phone</h1><p class="mute">New here? Fill out the intake form as you go. No printing, faxing or dropping off paperwork.</p>
+   <section class="card"><h2>What do you need?</h2><div class="svc">${Object.entries(SVC).map(([k,v])=>`<button data-s="${k}" aria-pressed="${f.svc===k}">${k}<small>${v}</small></button>`).join('')}</div></section>`;
+  if(step===1){const b=f.svc==='Boarding',t=times(f.date,f.svc),e=times(f.end,f.svc);
+   app.innerHTML=bar()+`<section class="card"><h2>${b?'When is the stay?':'When works for you?'}</h2><div class="two">${field('date',b?'Drop-off date':'Date','date',`min="${day(1)}"`)}${sel('time',b?'Drop-off time':'Time',t)}${b?field('end','Pick-up date','date',`min="${f.date||day(1)}"`)+sel('endTime','Pick-up time',e):''}</div>
+   ${f.date&&!t.length?'<p class="err">Sundays are for boarding pick-up and drop-off only. Please choose another day.</p>':''}${nav('Continue')}</section>`;}
+  if(step===2)app.innerHTML=bar()+`<section class="card"><h2>About you and your dog</h2><div class="two">${field('owner','Your name','text','autocomplete="name"')}${field('phone','Cell phone','tel','autocomplete="tel"')}${field('email','Email','email','autocomplete="email"')}${field('emerg','Emergency contact and phone')}${field('dog',"Dog's name")}${field('breed','Breed')}${field('age','Age')}${sel('sex','Sex',['Male','Male, neutered','Female','Female, spayed'])}${field('vet','Vet and phone')}</div><label for="med">Medical issues, allergies or medication</label><textarea id="med" name="med">${val('med')}</textarea>${nav('Continue')}</section>`;
+  if(step===3)app.innerHTML=bar()+`<section class="card"><h2>Vaccinations</h2><p class="mute">Tick the ones that are up to date. On the live site, owners would add a photo of each record here.</p>${[['v1','Rabies'],['v2','Distemper'],['v3','Bordetella'],['v4','Canine influenza'],['v5','Current PA dog license (Pennsylvania residents)']].map(([k,l])=>`<label class="chk"><input type="checkbox" name="${k}" ${f[k]?'checked':''}>${l}</label>`).join('')}${nav('Review')}</section>`;
+  if(step===4){const miss=[['v1','Rabies'],['v2','Distemper'],['v3','Bordetella'],['v4','Canine influenza']].filter(([k])=>!f[k]).map(x=>x[1]);
+   app.innerHTML=bar()+`<section class="card"><h2>Check the details</h2><dl><div><dt>Service</dt><dd>${esc(f.svc)}</dd></div><div><dt>When</dt><dd>${esc(when(f))}</dd></div><div><dt>Dog</dt><dd>${val('dog')}, ${val('breed')}</dd></div><div><dt>Owner</dt><dd>${val('owner')}</dd></div><div><dt>Phone</dt><dd>${val('phone')}</dd></div><div><dt>Records still needed</dt><dd>${miss.length?miss.join(', '):'None'}</dd></div></dl>${nav('Send request')}</section>`;}
+  if(step===5)app.innerHTML=`<section class="card"><span class="tag ok">Request sent (demo)</span><h1>${val('dog')} is on the list</h1><p>${esc(f.svc)}: ${esc(when(f))}.</p><p class="mute">On the live site, the team gets this right away and you would get a text or email once it is confirmed.</p><div class="row"><button class="go" id="again">Make another booking</button></div></section>`;
+  bind();if(focus){const h=app.querySelector('h1,h2');h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true});scrollTo(0,0)}
+}
+function check(){
+  if(step===1){if(!f.date||!f.time)return'Choose a date and time.';if(f.date<day(1))return'Choose a date from tomorrow onward.';
+   if(f.svc==='Boarding'){if(!f.end||!f.endTime)return'Choose a pick-up date and time.';if(f.end<=f.date)return'Pick-up needs to be at least one night after drop-off.'}}
+  if(step===2){for(const[k,l]of[['owner','your name'],['phone','a phone number'],['email','an email'],['dog',"your dog's name"],['breed','the breed']])if(!f[k])return'Please add '+l+'.';
+   if(f.phone.replace(/\D/g,'').length<10)return'That phone number looks too short.';if(!/^\S+@\S+\.\S+$/.test(f.email))return'That email address looks incomplete.'}
+  return''}
+function bind(){
+  const q=s=>app.querySelector(s);
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(f.svc!==b.dataset.s){f.time=f.end=f.endTime=''}f.svc=b.dataset.s;step=1;draw(1)});
+  if(step===1)['date','end'].forEach(k=>{const e=q('#'+k);if(e)e.onchange=()=>{save();if(k==='date')f.time='';else f.endTime='';draw()}});
+  if(q('#back'))q('#back').onclick=()=>{save();step--;draw(1)};
+  if(q('#next'))q('#next').onclick=()=>{save();const m=check();if(m){q('#err').textContent=m;return}
+    step++;draw(1)};
+  if(q('#again'))q('#again').onclick=()=>{f={};step=0;draw(1)};
+}
+draw();
+</script>
+</body>
+</html>

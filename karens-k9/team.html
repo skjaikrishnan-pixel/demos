@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Team dashboard concept for Karen's K9 Care</title>
+<style>
+:root{color-scheme:light;--ink:#16302c;--mute:#566b66;--line:#d5dfdc;--bg:#f3f6f5;--go:#0d6b57;--go2:#e1f1ec;--warm:#a63d15;--warm2:#fdeee6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.note{background:var(--ink);color:#fff;font-size:14px;padding:9px 16px;text-align:center}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 16px}
+h1{font-size:28px;line-height:1.2;margin:0}h2{font-size:18px;margin:0}p{margin:0}.mute{color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:12px;margin:20px 0}
+.nums div{padding:14px 16px;border-left:1px solid var(--line)}.nums div:first-child{border-left:0}
+.nums b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:inherit}
+button[aria-pressed=true]{background:var(--go2);border-color:var(--go);color:var(--go)}button.go{background:var(--go);border-color:var(--go);color:#fff}
+button:focus-visible{outline:3px solid #7cc3b1;outline-offset:2px}
+.r{display:grid;grid-template-columns:1.3fr 1fr 1.6fr 1.3fr 130px;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.r.h{font-size:14px;color:var(--mute);background:#fafcfb}.r b{display:block}.r small{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:14px;font-weight:650;padding:3px 10px;border-radius:99px;background:var(--go2);color:var(--go)}.tag.w{background:var(--warm2);color:var(--warm)}
+.none{padding:28px 16px;border-top:1px solid var(--line);color:var(--mute)}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}.r.h{display:none}.r{grid-template-columns:1fr;gap:6px;padding:16px}.r button{width:100%}}
+</style></head><body>
+<div class="note">Concept demo by Jai Sampathkumar. Sample data only. On a live site, each team member signs in with their own account.</div>
+<div class="wrap"><header><h1>Bookings</h1><p class="mute">Karen's K9 Care team dashboard</p></header>
+<div class="nums" id="nums"></div>
+<section class="panel"><div class="head"><h2>Upcoming</h2><div class="tabs" id="tabs"></div></div><div id="list"></div></section></div>
+<script>
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);if(d.getDay()===0)d.setDate(d.getDate()+1);return d};
+const F=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const R=[['Biscuit','Beagle','Sample client A','Boarding',4,'9:00am',3,'Bordetella',0],['Rocket','Terrier mix','Sample client B','Grooming',1,'11:00am',0,'',0],['Maple','Golden Retriever','Sample client C','Daycare',2,'8:00am',0,'',1],['Olive','Poodle','Sample client D','Boarding',3,'7:30am',2,'',1],['Hank','Boxer','Sample client E','Daycare',5,'6:30am',0,'Distemper',0]]
+ .map(a=>({dog:a[0],breed:a[1],own:a[2],svc:a[3],d:day(a[4]),t:a[5],end:a[6]?day(a[4]+a[6]):null,miss:a[7],ok:a[8]})).sort((a,b)=>a.d-b.d);
+let tab='All';const $=i=>document.getElementById(i);
+function draw(){
+ const n=f=>R.filter(f).length;
+ $('nums').innerHTML=[[n(r=>!r.ok),'Need a reply'],[n(r=>r.ok),'Confirmed'],[n(r=>r.svc==='Boarding'),'Boarding stays'],[n(r=>r.miss),'Missing vaccine records']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('tabs').innerHTML=['All','Daycare','Boarding','Grooming'].map(t=>`<button aria-pressed="${t===tab}" data-t="${t}">${t}</button>`).join('');
+ const L=R.filter(r=>tab==='All'||r.svc===tab);
+ $('list').innerHTML='<div class="r h"><span>Dog</span><span>Service</span><span>When</span><span>Records</span><span>Status</span></div>'+(L.map(r=>`<div class="r"><div><b>${r.dog}</b><small>${r.breed}, ${r.own}</small></div><div>${r.svc}</div><div>${F(r.d)}, ${r.t}${r.end?`<br><small>Pick-up ${F(r.end)}</small>`:''}</div><div>${r.miss?`<span class="tag w">Needs ${r.miss}</span>`:'Up to date'}</div><div>${r.ok?'<span class="tag">Confirmed</span>':`<button class="go" data-c="${R.indexOf(r)}">Confirm</button>`}</div></div>`).join('')||'<p class="none">Nothing booked here yet.</p>');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{R[b.dataset.c].ok=1;draw()});
+}
+draw();
+</script></body></html>
