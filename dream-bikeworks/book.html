@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Book service | Dream Bikeworks, West Chester, PA</title>
+<meta name="description" content="Pick the work and a drop-off time. Demo booking form by Jai Sampathkumar.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip">Website concept by Jai Sampathkumar, not the official site</div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/logo-word.svg" alt="Dream Bikeworks, Inc. home" width="184" height="60"></a>
+<nav aria-label="Main"><a href="services.html">Services</a><a href="contact.html">Contact</a></nav>
+<a class="tel" href="tel:+16106963672">(610) 696-3672</a>
+<a class="btn" href="book.html">Book service</a>
+</div></header>
+<main id="main">
+<div id="booking">
+<section class="head black"><div class="wrap"><h1 id="page-title" tabindex="-1">Book service</h1>
+<p>Tell us about the bike and pick a time to drop it off.</p></div></section>
+<div class="section wrap book">
+<div>
+<p class="demo-note"><strong>This is a demo.</strong> Nothing you type here is sent to the shop or saved. To book for real, call <a class="nowrap" href="tel:+16106963672">(610) 696-3672</a>.</p>
+<noscript><p>Booking needs JavaScript. Please call the shop instead.</p></noscript>
+<form id="form" novalidate autocomplete="off">
+<section class="step" aria-labelledby="s1">
+<div class="step-head"><span class="n" aria-hidden="true">1</span><h2 id="s1" tabindex="-1">What do you need?</h2><button type="button" class="textbtn change" hidden>Change<span class="vh"> what do you need?</span></button></div>
+<p class="sum" hidden></p>
+<div class="panel">
+<fieldset class="picks two" id="work"><legend class="vh">Kinds of work, choose one or more</legend>
+<label class="pick"><input type="checkbox" data-id="inspection" value="PA state inspection"><span>PA state inspection</span></label>
+<label class="pick"><input type="checkbox" data-id="tires" value="Tire mount and balance"><span>Tire mount and balance</span></label>
+<label class="pick"><input type="checkbox" data-id="tune" value="Complete tune service"><span>Complete tune service</span></label>
+<label class="pick"><input type="checkbox" data-id="oil" value="Oil and filter change"><span>Oil and filter change</span></label>
+<label class="pick"><input type="checkbox" data-id="maintenance" value="Routine maintenance"><span>Routine maintenance</span></label>
+<label class="pick"><input type="checkbox" data-id="repair" value="Repair"><span>Repair</span></label>
+</fieldset>
+<p class="err" id="work-err" role="alert"></p>
+<div class="actions"><button class="btn" type="submit">Next: your bike</button></div>
+</div></section><section class="step" aria-labelledby="s2">
+<div class="step-head"><span class="n" aria-hidden="true">2</span><h2 id="s2" tabindex="-1">Your bike</h2><button type="button" class="textbtn change" hidden>Change<span class="vh"> your bike</span></button></div>
+<p class="sum" hidden></p>
+<div class="panel">
+<div class="fields three">
+<div class="field"><label for="make">Make</label><input id="make" type="text" list="makes" maxlength="30"><p class="err" id="make-err" role="alert"></p></div><div class="field"><label for="model">Model</label><input id="model" type="text" maxlength="40"><p class="err" id="model-err" role="alert"></p></div><div class="field"><label for="year">Year</label><input id="year" type="text" inputmode="numeric" maxlength="4"><p class="err" id="year-err" role="alert"></p></div>
+</div>
+<datalist id="makes"><option value="Harley-Davidson"><option value="Honda"><option value="Yamaha"><option value="Kawasaki"><option value="Suzuki"><option value="Indian"><option value="Triumph"><option value="BMW"><option value="Ducati"><option value="KTM"><option value="Royal Enfield"><option value="Victory"><option value="Moto Guzzi"><option value="Aprilia"><option value="Husqvarna"></datalist>
+<div class="actions"><button class="btn" type="submit">Next: drop-off time</button></div>
+</div></section><section class="step" aria-labelledby="s3">
+<div class="step-head"><span class="n" aria-hidden="true">3</span><h2 id="s3" tabindex="-1">Drop-off day and time</h2><button type="button" class="textbtn change" hidden>Change<span class="vh"> drop-off day and time</span></button></div>
+<p class="sum" hidden></p>
+<div class="panel">
+<div class="when">
+<div><div class="cal-top"><h3 id="month" aria-live="polite"></h3><div style="display:flex"><button type="button" id="prev" aria-label="Previous month"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><button type="button" id="next" aria-label="Next month"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div></div>
+<table class="cal"><thead><tr><th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th></tr></thead><tbody id="days"></tbody></table>
+<p class="cal-key">Closed Sunday and Monday.</p></div>
+<div><h3 id="times-title" aria-live="polite"></h3><div class="times" id="times" role="radiogroup" aria-labelledby="times-title"></div></div>
+</div>
+<p class="err" id="when-err" role="alert"></p>
+<div class="actions"><button class="btn" type="submit">Next: your details</button></div>
+</div></section><section class="step" aria-labelledby="s4">
+<div class="step-head"><span class="n" aria-hidden="true">4</span><h2 id="s4" tabindex="-1">Your name and phone</h2></div>
+
+<div class="panel">
+<div class="fields pair">
+<div class="field"><label for="name">Name</label><input id="name" type="text" maxlength="60"><p class="err" id="name-err" role="alert"></p></div><div class="field"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" maxlength="20"><p class="err" id="phone-err" role="alert"></p></div>
+</div>
+<div class="actions"><button class="btn" type="submit">Book this drop-off</button></div>
+</div></section>
+</form>
+</div>
+<aside class="side"><h2>Rather call?</h2>
+<p><a href="tel:+16106963672">(610) 696-3672</a></p>
+<p>Tuesday to Friday<br>8:30am to 5:30pm</p>
+<p>Saturday<br>9am to noon</p>
+<p>215 S Bolmar St<br>West Chester, PA 19382</p></aside>
+</div></div>
+
+<div id="done" class="section wrap done-box" hidden>
+<h1 id="done-title" tabindex="-1"></h1>
+<p id="done-work" style="margin-top:20px"></p>
+<ul class="wing" id="done-list"></ul>
+<p>Bring the bike to 215 S Bolmar St, West Chester. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dream+Bikeworks%2C+215+S+Bolmar+St%2C+West+Chester%2C+PA+19382">Get directions</a></p>
+<p class="demo-note" style="margin-top:28px"><strong>This was a demo.</strong> Nothing was sent to the shop or saved, so there is no real appointment. To book for real, call <a class="nowrap" href="tel:+16106963672">(610) 696-3672</a>.</p>
+<div class="actions on-light"><button class="btn line" type="button" id="again">Start over</button><a class="btn line" href="index.html">Back to home</a></div>
+</div>
+</main>
+<footer class="foot black"><div class="wrap">
+<div class="cols">
+<div><img src="img/logo-word.svg" alt="" width="210" height="69" loading="lazy"></div>
+<p>215 S Bolmar St<br>West Chester, PA 19382<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Dream+Bikeworks%2C+215+S+Bolmar+St%2C+West+Chester%2C+PA+19382">Get directions</a></p>
+<p><a href="tel:+16106963672">(610) 696-3672</a><br><a href="mailto:dreambikeworks@verizon.net">dreambikeworks@verizon.net</a><br><a href="https://www.facebook.com/Dream-Bikeworks-Inc-325290572091/">Facebook</a></p>
+</div>
+<p class="fine">Website concept for Dream Bikeworks by Jai Sampathkumar. This is a demo, not the shop's official site.</p>
+</div></footer>
+
+<script src="site.js"></script><script src="book.js"></script>
+</body>
+</html>
