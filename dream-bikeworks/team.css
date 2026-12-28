@@ -31,6 +31,9 @@
   .do{grid-column:auto;margin:0;justify-content:flex-end;min-width:330px}
   .move{grid-template-columns:1fr 1fr auto;align-items:end}
 }
+@media(max-width:479px){
+  .team-top img{width:122px}
+}
 @media(max-width:374px){
   .team-top img{width:92px}
   .top .team-top{gap:10px;font-size:1rem}

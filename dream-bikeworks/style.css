@@ -188,7 +188,7 @@ body.has-bar{padding-bottom:58px}
 .done-box h1:focus{outline:0}
 
 /* Contact */
-.contact{display:grid;gap:48px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 .map{position:relative;background:var(--floor);min-height:400px;display:grid;place-items:center;text-align:center}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .contact .wing{margin-top:20px}
