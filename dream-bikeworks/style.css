@@ -261,9 +261,11 @@ body.has-bar{padding-bottom:58px}
   .side{position:sticky;top:32px}
   .when{grid-template-columns:1.15fr 1fr;gap:36px}
   .when .times{grid-template-columns:repeat(3,1fr)}
-  .contact{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(48px,6vw,96px)}
-  .map{min-height:620px}
   .foot .ask{grid-template-columns:1fr auto;align-items:end}
   .foot .ask .actions{margin:0}
+}
+@media(min-width:1100px){
+  .contact{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(48px,6vw,96px)}
+  .map{min-height:620px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
