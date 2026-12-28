@@ -86,7 +86,7 @@ body.has-bar{padding-bottom:58px}
 .visit{display:grid;gap:44px}
 .visit .wing{margin-left:calc(var(--edge)*-1);margin-top:28px}
 .visit .wing li{padding-left:var(--edge)}
-.facts{display:grid;gap:22px;align-content:end}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:end}
 .facts p{margin:0}
 .facts strong{display:block;font:700 1.75rem/1.1 "Barlow Condensed",Impact,sans-serif}
 .facts a:not(.btn){display:inline-block;padding-block:5px}
@@ -217,6 +217,8 @@ body.has-bar{padding-bottom:58px}
   .foot .cols a,.lines a{overflow-wrap:anywhere}
 }
 @media(max-width:479px){
+  .wing li{padding-inline:18px calc(var(--slant) + 16px)}
+  .visit .wing li{padding-left:var(--edge)}
   .actions .btn{flex:1 1 100%}
   .hero picture{height:300px;overflow:hidden}
   .hero .copy{padding-top:12px;margin-top:0}
