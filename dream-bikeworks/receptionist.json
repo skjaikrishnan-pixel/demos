@@ -1,0 +1,37 @@
+{
+ "name": "Dream Bikeworks",
+ "phone": "(610) 696-3672",
+ "hours": {
+  "2": [
+   510,
+   1050
+  ],
+  "3": [
+   510,
+   1050
+  ],
+  "4": [
+   510,
+   1050
+  ],
+  "5": [
+   510,
+   1050
+  ],
+  "6": [
+   540,
+   720
+  ]
+ },
+ "timeZone": "America/New_York",
+ "slot": 30,
+ "bookDays": 60,
+ "bookingWord": "drop-off",
+ "starters": [
+  "Are you open Saturday?",
+  "How much is an oil change?",
+  "Book a state inspection"
+ ],
+ "facts": "Motorcycle service and repair shop. All makes and models.\nAddress: 215 S Bolmar St, West Chester, PA 19382. Email: dreambikeworks@verizon.net.\nHours: Tuesday to Friday 8:30am to 5:30pm, Saturday 9am to noon, closed Sunday and Monday.\nHoliday hours are not known. For a date on or next to a holiday, tell the customer to call and confirm.\nServices: PA state motorcycle inspections (certified station), tire mount and balance, complete tune service, oil and filter change, routine maintenance, repair, custom work.\nCustom work is not booked online: the customer should call or come by and talk to Phil.\nPrices are not published. Estimates are given by phone or at the shop.\nParts can usually be here overnight or within two days. Brands: Drag Specialties, V-Twin, S&S Performance, Parts Unlimited, Renegade Wheels, Midwest Parts, Cycle Sounds Systems.\nPhil Mentzer Sr. opened the shop in 2006. His wife Jeanne is co-owner and runs the office.\nTowing, bike sales, how long a job takes, and warranties: not known. Tell the customer to call.",
+ "need": "the work they want, the bike (year, make, model), the day, the drop-off time, their name and a 10-digit phone number"
+}
