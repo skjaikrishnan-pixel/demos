@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Samdev website fixes</title>
 <meta name="description" content="One broken thing on your shop's website, fixed for $49. You only pay once it's fixed and you've checked it yourself. Malvern, PA.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap">
@@ -27,6 +28,7 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{o
 .screen small{display:block;font-size:14px;color:#5a5443}.screen strong{display:block;font-size:22px;margin:2px 0 14px}.awn{height:74px;border-radius:10px 10px 22px 22px;margin-bottom:16px;background:repeating-linear-gradient(90deg,#d3261a 0 24px,#fff 24px 48px);border:2px solid #17140a}
 .call{font:600 17px Archivo,Arial,sans-serif;width:100%;min-height:52px;border:0;border-radius:10px;background:#17140a;color:#fff;cursor:pointer}
 .dial{margin-top:14px;padding:12px;border-radius:10px;background:#fbe4e1;color:#8f150c;min-height:96px}.dial b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.fixed .dial{background:#dff3e7;color:#075a31}
+[data-n]::before{content:attr(data-n)}
 .swap{display:flex;gap:8px;margin:18px auto 0;width:min(300px,100%)}.swap button{flex:1;min-height:44px;border:2px solid #17140a;border-radius:8px;background:transparent;color:#17140a;font:600 16px Archivo,Arial,sans-serif;cursor:pointer}.swap [aria-pressed=true]{background:#17140a;color:#fff}
 .cap{font-size:14px!important;text-align:center;margin:10px auto 0!important}
 @media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -38,7 +40,7 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{o
 <p>Small faults on a shop's website send customers to the wrong place, and nobody tells the owner. I find one, show you, and fix it for $49. You only pay once it's fixed and you've checked it yourself.</p>
 <a class="btn" href="mailto:skjaikrishnan@gmail.com?subject=Website%20fix">Email me about a fix</a>
 </div><div>
-<div class="phone" id="phone"><div class="screen"><div class="awn"></div><small>Your shop</small><strong>(610) 555-0142</strong><button class="call" id="call" type="button">Call now</button><div class="dial" aria-live="polite"><span id="say">This button dials</span><b id="num">123-456-7890</b><span id="who">Not your shop</span></div></div></div>
+<div class="phone" id="phone"><div class="screen"><div class="awn"></div><small>Your shop</small><strong data-n="(610) 555-0142" role="img" aria-label="Your shop's number"></strong><button class="call" id="call" type="button">Call now</button><div class="dial" aria-live="polite"><span id="say">This button dials</span><b id="num" data-n="123-456-7890" role="img" aria-label="A wrong number"></b><span id="who">Not your shop</span></div></div></div>
 <div class="swap"><button type="button" id="before" aria-pressed="true">Before</button><button type="button" id="after" aria-pressed="false">After</button></div>
 <p class="cap">An example, not a real shop.</p>
 </div></div></div></header>
@@ -68,7 +70,7 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{o
 <footer>Samdev, Malvern, PA</footer></div></section>
 <script>
 {const $=i=>document.getElementById(i);
-const show=f=>{$('phone').classList.toggle('fixed',f);$('num').textContent=f?'(610) 555-0142':'123-456-7890';$('who').textContent=f?'Your shop picks up':'Not your shop';$('before').setAttribute('aria-pressed',!f);$('after').setAttribute('aria-pressed',f)};
+const show=f=>{$('phone').classList.toggle('fixed',f);$('num').dataset.n=f?'(610) 555-0142':'123-456-7890';$('num').setAttribute('aria-label',f?'Your shop\'s number':'A wrong number');$('who').textContent=f?'Your shop picks up':'Not your shop';$('before').setAttribute('aria-pressed',!f);$('after').setAttribute('aria-pressed',f)};
 $('before').onclick=()=>show(false);$('after').onclick=()=>show(true);$('call').onclick=()=>show($('before').getAttribute('aria-pressed')==='true')}
 </script>
 </body>
